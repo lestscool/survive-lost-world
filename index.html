@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SURVIVE: The Lost World</title>
+<meta name="description" content="Ein Open-World-Survival-Abenteuer für dich allein oder mit bis zu acht Freunden. Direkt im Browser, ohne Installation.">
+<meta name="theme-color" content="#071b20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SURVIVE">
+<meta property="og:title" content="SURVIVE: The Lost World">
+<meta property="og:description" content="Gestrandet auf einer geheimnisvollen Insel. Fünf Welten, eine Basis, dein Kartendeck.">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/alegreya-sc-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="lib/three.min.js">
+<link rel="modulepreload" href="js/main.js">
+</head>
+<body class="title">
+<canvas id="view"></canvas>
+<div id="tags"></div>
+<div id="floats"></div>
+
+<div id="hud">
+  <div id="pad"></div>
+  <div id="stick"><i id="knob"></i></div>
+
+  <section id="me" data-do="tab|skills" aria-label="Charakter">
+    <div id="face"><img alt=""><b id="lvl">1</b></div>
+    <div id="bars">
+      <div class="bar hp"><em></em><i></i><span></span></div>
+      <div class="bar st"><i></i></div>
+      <div class="bar fo"><i></i></div>
+      <div class="bar te"><i></i></div>
+      <div id="xpl"><i></i><span></span></div>
+    </div>
+  </section>
+  <div id="buffs"></div>
+  <section id="track" data-do="tab|quests"></section>
+
+  <div id="boss"><b></b><div class="bar"><em></em><i></i></div></div>
+
+  <section id="corner">
+    <canvas id="mini" width="300" height="300" data-do="tab|map"></canvas>
+    <div id="clock"></div>
+    <div id="gold"></div>
+    <nav id="nav">
+      <button data-do="tab|bag" aria-label="Rucksack" data-ic="bag"></button>
+      <button data-do="tab|build" aria-label="Bauen" data-ic="hammer" id="navbuild"></button>
+      <button data-do="tab|cards" aria-label="Karten" data-ic="cards"></button>
+      <button data-do="tab|friends" aria-label="Freunde" data-ic="friends" id="navfr"></button>
+      <button data-do="tab|settings" aria-label="Einstellungen" data-ic="gear"></button>
+    </nav>
+  </section>
+
+  <section id="acts">
+    <button data-act="attack" class="big" aria-label="Angreifen"></button>
+    <button data-act="jump" aria-label="Springen" data-ic="jump"></button>
+    <button data-act="dodge" aria-label="Ausweichen" data-ic="dodge"></button>
+    <button data-act="ability" aria-label="Fähigkeit"><u></u></button>
+    <button data-act="weapon" aria-label="Waffe wechseln"></button>
+  </section>
+  <section id="side">
+    <button data-act="eat" aria-label="Essen"></button>
+    <button data-act="ride" aria-label="Buggy" data-ic="ride" hidden></button>
+  </section>
+  <button data-act="use" id="use" hidden><span class="ico"></span><span class="lb"></span></button>
+
+  <section id="bm" hidden>
+    <div id="bminfo"></div>
+    <div id="bmparts" class="scrollx scroll"></div>
+    <div id="bmacts"></div>
+  </section>
+</div>
+
+<div id="battle" hidden></div>
+<div id="chat" hidden></div>
+<div id="panel" hidden></div>
+<div id="title" hidden></div>
+<div id="ask" hidden></div>
+<div id="cardget" hidden></div>
+<div id="death" hidden></div>
+<div id="hint" hidden></div>
+<div id="banner"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="load">
+  <div class="logo"><strong>SURVIVE</strong><span>The Lost World</span></div>
+  <div class="lbar"><i></i></div>
+  <p class="lstep">Segel setzen …</p>
+  <p class="ltip"></p>
+</div>
+<noscript>Dieses Spiel braucht JavaScript.</noscript>
+<script>
+  // Verständliche Meldung, falls der Start scheitert (alter Browser, kein WebGL 2, Datei lokal geöffnet)
+  window.addEventListener('error', function (e) { if (window.__ok) return; var s = document.querySelector('.lstep'); if (s) s.textContent = 'Das Spiel konnte nicht starten: ' + (e.message || 'Datei fehlt') + (location.protocol === 'file:' ? '. Bitte über einen Webserver oder GitHub Pages öffnen.' : ''); }, true);
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
